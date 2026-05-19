@@ -3,12 +3,12 @@
 import { useParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
-import Image from "next/image";
 import { ChevronRight, Pencil } from "lucide-react";
 import { tripsApi } from "@/lib/api";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ManagedImage } from "@/components/shared/managed-image";
 
 export default function TripDetailPage() {
   const params = useParams();
@@ -51,7 +51,7 @@ export default function TripDetailPage() {
 
       <div className="bg-white rounded-xl shadow-sm overflow-hidden">
         {trip.heroImage?.url && (
-          <Image
+          <ManagedImage
             src={trip.heroImage.url}
             alt={trip.name}
             width={1200}

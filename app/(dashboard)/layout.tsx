@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { Sidebar } from "@/components/dashboard/sidebar";
 import { Header } from "@/components/dashboard/header";
-import { UserProfileSummary } from "@/components/dashboard/user-profile-summary";
 
 export default function DashboardLayout({
   children,
@@ -39,7 +38,6 @@ export default function DashboardLayout({
         {/* Topbar */}
         <div className="hidden items-center justify-between bg-[#1e2535] px-6 py-3 text-white lg:flex">
           <span className="text-sm font-medium">Dashboard</span>
-          <UserProfileSummary compact inverted />
         </div>
 
         <main className="flex-1 overflow-y-auto p-4 md:p-6 lg:p-8">

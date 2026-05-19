@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Plus, Search, Filter, Eye, Pencil, Trash2 } from "lucide-react";
 import { toast } from "sonner";
@@ -19,6 +18,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { ManagedImage } from "@/components/shared/managed-image";
 
 const CATEGORIES = [
   "All",
@@ -126,7 +126,7 @@ export default function SuppliersPage() {
                   <tr key={s._id as string} className="border-b hover:bg-gray-50 transition-colors">
                     <td className="px-4 py-3">
                       {(s.logo as { url?: string })?.url ? (
-                        <Image
+                        <ManagedImage
                           src={(s.logo as { url: string }).url}
                           alt={s.name as string}
                           width={40}

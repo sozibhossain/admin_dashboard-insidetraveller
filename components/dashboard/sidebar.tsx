@@ -26,7 +26,6 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import { BrandLogo } from "@/components/brand/brand-logo";
-import { UserProfileSummary } from "@/components/dashboard/user-profile-summary";
 import { cn } from "@/lib/utils";
 
 const navItems = [
@@ -86,7 +85,6 @@ export function Sidebar({ onClose }: SidebarProps) {
 
         {/* Bottom */}
         <div className="px-3 pb-4 space-y-3 border-t border-white/10 pt-3">
-          <UserProfileSummary inverted />
           <Link
             href="/dashboard/settings"
             onClick={onClose}

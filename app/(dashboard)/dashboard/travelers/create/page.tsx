@@ -22,6 +22,8 @@ export default function CreateTravelerPage() {
   const [passportNumber, setPassportNumber] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+  const [cpf, setCpf] = useState("");
+  const [dateOfBirth, setDateOfBirth] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPass, setShowPass] = useState(false);
@@ -38,7 +40,7 @@ export default function CreateTravelerPage() {
   });
 
   const handleSubmit = () => {
-    if (!name || !email || !password) {
+    if (!name || !email || !cpf || !dateOfBirth || !password) {
       toast.error("Please fill all required fields");
       return;
     }
@@ -49,6 +51,8 @@ export default function CreateTravelerPage() {
     const fd = new FormData();
     fd.append("name", name);
     fd.append("email", email);
+    fd.append("cpf", cpf);
+    fd.append("dateOfBirth", dateOfBirth);
     fd.append("passportNumber", passportNumber);
     fd.append("phone", phone);
     fd.append("password", password);
@@ -105,8 +109,8 @@ export default function CreateTravelerPage() {
             <Input placeholder="Bessie Cooper" value={name} onChange={(e) => setName(e.target.value)} />
           </div>
           <div className="space-y-1.5">
-            <Label>Traveler Passport Number*</Label>
-            <Input placeholder="Bessie Cooper" value={passportNumber} onChange={(e) => setPassportNumber(e.target.value)} />
+            <Label>Traveler Passport Number</Label>
+            <Input placeholder="AB1234567" value={passportNumber} onChange={(e) => setPassportNumber(e.target.value)} />
           </div>
           <div className="space-y-1.5">
             <Label>Traveler Gmail*</Label>
@@ -115,6 +119,14 @@ export default function CreateTravelerPage() {
           <div className="space-y-1.5">
             <Label>Traveler Phone Number</Label>
             <Input placeholder="+01 0123456789" value={phone} onChange={(e) => setPhone(e.target.value)} />
+          </div>
+          <div className="space-y-1.5">
+            <Label>CPF*</Label>
+            <Input placeholder="405.555.000-0128" value={cpf} onChange={(e) => setCpf(e.target.value)} />
+          </div>
+          <div className="space-y-1.5">
+            <Label>Date of Birth*</Label>
+            <Input type="date" value={dateOfBirth} onChange={(e) => setDateOfBirth(e.target.value)} />
           </div>
           <div className="space-y-1.5">
             <Label>Password</Label>

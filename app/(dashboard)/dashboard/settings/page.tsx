@@ -7,7 +7,6 @@ import { Upload, Eye, EyeOff } from "lucide-react";
 import { useSession } from "next-auth/react";
 import { authApi } from "@/lib/api";
 import { BRAND } from "@/lib/branding";
-import { UserProfileSummary } from "@/components/dashboard/user-profile-summary";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -70,7 +69,6 @@ export default function SettingsPage() {
             Configure your agency profile and branding
           </p>
         </div>
-        <UserProfileSummary className="w-full max-w-sm" />
       </div>
 
       <div className="rounded-xl bg-white shadow-sm">

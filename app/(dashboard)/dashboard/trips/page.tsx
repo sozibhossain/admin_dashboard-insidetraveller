@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Plus, Search, Filter, Eye, Pencil, Trash2 } from "lucide-react";
 import { toast } from "sonner";
@@ -20,6 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { ManagedImage } from "@/components/shared/managed-image";
 
 export default function TripsPage() {
   const queryClient = useQueryClient();
@@ -115,7 +115,7 @@ export default function TripsPage() {
                   <tr key={trip._id as string} className="border-b hover:bg-gray-50 transition-colors">
                     <td className="px-4 py-3">
                       {(trip.heroImage as { url?: string })?.url ? (
-                        <Image
+                        <ManagedImage
                           src={(trip.heroImage as { url: string }).url}
                           alt={trip.name as string}
                           width={48}

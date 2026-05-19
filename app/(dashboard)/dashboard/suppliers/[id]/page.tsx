@@ -3,11 +3,11 @@
 import { useParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
-import Image from "next/image";
 import { ChevronRight, Pencil } from "lucide-react";
 import { suppliersApi } from "@/lib/api";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
+import { ManagedImage } from "@/components/shared/managed-image";
 
 export default function SupplierDetailPage() {
   const params = useParams();
@@ -48,7 +48,13 @@ export default function SupplierDetailPage() {
         <div className="bg-white rounded-xl shadow-sm p-6 space-y-4">
           <div className="flex items-center gap-4">
             {supplier.logo?.url ? (
-              <Image src={supplier.logo.url} alt={supplier.name} width={64} height={64} className="rounded-xl object-cover" />
+              <ManagedImage
+                src={supplier.logo.url}
+                alt={supplier.name}
+                width={64}
+                height={64}
+                className="rounded-xl object-cover"
+              />
             ) : (
               <div className="w-16 h-16 bg-gray-200 rounded-xl flex items-center justify-center text-gray-400 text-xl">
                 {supplier.name?.[0]}

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Plus, Search, Pencil, Trash2 } from "lucide-react";
+import { Plus, Search, Pencil, Trash2, EyeOff, Eye, Copy } from "lucide-react";
 import { toast } from "sonner";
 import { travelersApi } from "@/lib/api";
 import { Button } from "@/components/ui/button";
@@ -17,6 +17,22 @@ export default function TravelersPage() {
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState("");
   const [deleteId, setDeleteId] = useState<string | null>(null);
+  const [visiblePasswords, setVisiblePasswords] = useState<Set<string>>(new Set());
+
+  const togglePassword = (id: string) => {
+    setVisiblePasswords((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  const copyPassword = (id: string, password: string) => {
+    navigator.clipboard.writeText(password).then(() => {
+      toast.success("Password copied to clipboard");
+    });
+  };
 
   const { data, isLoading } = useQuery({
     queryKey: ["travelers", page, search],
@@ -38,29 +54,35 @@ export default function TravelersPage() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-xl font-semibold text-[#D4A646]">Travelers</h1>
-          <p className="text-gray-500 text-sm">Create and manage Travelers</p>
+          <p className="text-sm text-gray-500">Create and manage Travelers</p>
         </div>
         <Link href="/dashboard/travelers/create">
-          <Button className="bg-[#313847] hover:bg-[#3f4d60] text-white gap-2">
+          <Button className="gap-2 bg-[#313847] text-white hover:bg-[#3f4d60]">
             <Plus size={16} /> Add new Traveler
           </Button>
         </Link>
       </div>
 
       <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
+        <Search
+          className="absolute top-1/2 left-3 -translate-y-1/2 text-gray-400"
+          size={16}
+        />
         <Input
           placeholder="Search"
           value={search}
-          onChange={(e) => { setSearch(e.target.value); setPage(1); }}
+          onChange={(e) => {
+            setSearch(e.target.value);
+            setPage(1);
+          }}
           className="pl-9"
         />
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm overflow-x-auto">
+      <div className="overflow-x-auto rounded-xl bg-white shadow-sm">
         <table className="w-full text-sm">
           <thead>
             <tr className="bg-[#D4A646] text-white">
@@ -78,21 +100,33 @@ export default function TravelersPage() {
               ? Array.from({ length: 8 }).map((_, i) => (
                   <tr key={i} className="border-b">
                     {Array.from({ length: 7 }).map((_, j) => (
-                      <td key={j} className="px-4 py-3"><Skeleton className="h-4 w-full" /></td>
+                      <td key={j} className="px-4 py-3">
+                        <Skeleton className="h-4 w-full" />
+                      </td>
                     ))}
                   </tr>
                 ))
               : travelers.map((t: Record<string, unknown>) => (
-                  <tr key={t._id as string} className="border-b hover:bg-gray-50 transition-colors">
+                  <tr
+                    key={t._id as string}
+                    className="border-b transition-colors hover:bg-gray-50"
+                  >
                     <td className="px-4 py-3 font-medium">{t.name as string}</td>
                     <td className="px-4 py-3">{t.email as string}</td>
-                    <td className="px-4 py-3">{(t.cpf as string) || "—"}</td>
+                    <td className="px-4 py-3">{(t.cpf as string) || "-"}</td>
                     <td className="px-4 py-3">
                       {t.dateOfBirth
                         ? new Date(t.dateOfBirth as string).toLocaleDateString("en-GB")
-                        : "—"}
+                        : "-"}
                     </td>
-                    <td className="px-4 py-3">••••••••</td>
+                    <td className="px-4 py-3">
+                      <PasswordCell
+                        password={(t.plainPassword as string) || ""}
+                        visible={visiblePasswords.has(t._id as string)}
+                        onToggle={() => togglePassword(t._id as string)}
+                        onCopy={() => copyPassword(t._id as string, (t.plainPassword as string) || "")}
+                      />
+                    </td>
                     <td className="px-4 py-3">{(t.totalTrips as number) ?? 0}</td>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-2">
@@ -114,7 +148,7 @@ export default function TravelersPage() {
           </tbody>
         </table>
         {!isLoading && travelers.length === 0 && (
-          <div className="text-center py-12 text-gray-400">No travelers found</div>
+          <div className="py-12 text-center text-gray-400">No travelers found</div>
         )}
       </div>
 
@@ -136,6 +170,46 @@ export default function TravelersPage() {
         title="Delete Traveler"
         description="Are you sure you want to delete this traveler?"
       />
+    </div>
+  );
+}
+
+function PasswordCell({
+  password,
+  visible,
+  onToggle,
+  onCopy,
+}: {
+  password: string;
+  visible: boolean;
+  onToggle: () => void;
+  onCopy: () => void;
+}) {
+  if (!password) {
+    return <span className="text-gray-400 text-xs">—</span>;
+  }
+
+  return (
+    <div className="flex items-center gap-1.5">
+      <span className="font-mono text-sm tracking-wider">
+        {visible ? password : "••••••••"}
+      </span>
+      <button
+        type="button"
+        onClick={onToggle}
+        className="text-gray-400 transition-colors hover:text-[#313847]"
+        title={visible ? "Hide password" : "Show password"}
+      >
+        {visible ? <EyeOff size={15} /> : <Eye size={15} />}
+      </button>
+      <button
+        type="button"
+        onClick={onCopy}
+        className="text-gray-400 transition-colors hover:text-[#313847]"
+        title="Copy password"
+      >
+        <Copy size={15} />
+      </button>
     </div>
   );
 }
