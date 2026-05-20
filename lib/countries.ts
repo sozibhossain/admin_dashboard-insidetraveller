@@ -1,0 +1,65 @@
+// Common countries used in trip selectors. Flag emojis are unicode regional indicators.
+export interface Country {
+  name: string;
+  code: string;
+  flag: string;
+}
+
+export const COUNTRIES: Country[] = [
+  { name: "Argentina", code: "AR", flag: "🇦🇷" },
+  { name: "Australia", code: "AU", flag: "🇦🇺" },
+  { name: "Austria", code: "AT", flag: "🇦🇹" },
+  { name: "Bangladesh", code: "BD", flag: "🇧🇩" },
+  { name: "Belgium", code: "BE", flag: "🇧🇪" },
+  { name: "Brazil", code: "BR", flag: "🇧🇷" },
+  { name: "Canada", code: "CA", flag: "🇨🇦" },
+  { name: "China", code: "CN", flag: "🇨🇳" },
+  { name: "Colombia", code: "CO", flag: "🇨🇴" },
+  { name: "Czech Republic", code: "CZ", flag: "🇨🇿" },
+  { name: "Denmark", code: "DK", flag: "🇩🇰" },
+  { name: "Egypt", code: "EG", flag: "🇪🇬" },
+  { name: "Finland", code: "FI", flag: "🇫🇮" },
+  { name: "France", code: "FR", flag: "🇫🇷" },
+  { name: "Germany", code: "DE", flag: "🇩🇪" },
+  { name: "Greece", code: "GR", flag: "🇬🇷" },
+  { name: "Hungary", code: "HU", flag: "🇭🇺" },
+  { name: "Iceland", code: "IS", flag: "🇮🇸" },
+  { name: "India", code: "IN", flag: "🇮🇳" },
+  { name: "Indonesia", code: "ID", flag: "🇮🇩" },
+  { name: "Ireland", code: "IE", flag: "🇮🇪" },
+  { name: "Italy", code: "IT", flag: "🇮🇹" },
+  { name: "Japan", code: "JP", flag: "🇯🇵" },
+  { name: "Kenya", code: "KE", flag: "🇰🇪" },
+  { name: "Malaysia", code: "MY", flag: "🇲🇾" },
+  { name: "Maldives", code: "MV", flag: "🇲🇻" },
+  { name: "Mexico", code: "MX", flag: "🇲🇽" },
+  { name: "Morocco", code: "MA", flag: "🇲🇦" },
+  { name: "Nepal", code: "NP", flag: "🇳🇵" },
+  { name: "Netherlands", code: "NL", flag: "🇳🇱" },
+  { name: "New Zealand", code: "NZ", flag: "🇳🇿" },
+  { name: "Nigeria", code: "NG", flag: "🇳🇬" },
+  { name: "Norway", code: "NO", flag: "🇳🇴" },
+  { name: "Pakistan", code: "PK", flag: "🇵🇰" },
+  { name: "Peru", code: "PE", flag: "🇵🇪" },
+  { name: "Philippines", code: "PH", flag: "🇵🇭" },
+  { name: "Poland", code: "PL", flag: "🇵🇱" },
+  { name: "Portugal", code: "PT", flag: "🇵🇹" },
+  { name: "Russia", code: "RU", flag: "🇷🇺" },
+  { name: "Saudi Arabia", code: "SA", flag: "🇸🇦" },
+  { name: "Singapore", code: "SG", flag: "🇸🇬" },
+  { name: "South Africa", code: "ZA", flag: "🇿🇦" },
+  { name: "South Korea", code: "KR", flag: "🇰🇷" },
+  { name: "Spain", code: "ES", flag: "🇪🇸" },
+  { name: "Sweden", code: "SE", flag: "🇸🇪" },
+  { name: "Switzerland", code: "CH", flag: "🇨🇭" },
+  { name: "Tanzania", code: "TZ", flag: "🇹🇿" },
+  { name: "Thailand", code: "TH", flag: "🇹🇭" },
+  { name: "Turkey", code: "TR", flag: "🇹🇷" },
+  { name: "UAE", code: "AE", flag: "🇦🇪" },
+  { name: "United Kingdom", code: "GB", flag: "🇬🇧" },
+  { name: "United States", code: "US", flag: "🇺🇸" },
+  { name: "Vietnam", code: "VN", flag: "🇻🇳" },
+];
+
+export const findCountry = (name?: string): Country | undefined =>
+  COUNTRIES.find((c) => c.name.toLowerCase() === (name ?? "").toLowerCase());
